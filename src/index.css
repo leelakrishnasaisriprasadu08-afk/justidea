@@ -812,6 +812,71 @@ a:focus-visible {
   transition: color 0.2s var(--ease), opacity 0.2s var(--ease);
 }
 
+/* Comment toggled open: the clay sits pressed in. */
+.card-action.is-open {
+  color: var(--pine-strong);
+  background: linear-gradient(180deg, #f7fbf8, #e9f2ec);
+  box-shadow: var(--press);
+}
+
+/* ---------- inline feedback composer in a card ---------- */
+
+.card-comment {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+  padding: 0.65rem;
+  background: linear-gradient(180deg, var(--card-warm), #fffefb);
+  border-radius: 1.05rem;
+  box-shadow: var(--puff), inset 0 2px 5px rgba(146, 116, 68, 0.1);
+  animation: card-comment-in 0.24s var(--ease);
+}
+
+@keyframes card-comment-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-comment textarea {
+  font-size: 0.85rem;
+}
+
+.card-comment__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-comment__hint {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.card-comment__buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.card-comment .button {
+  padding: 0.42rem 0.95rem;
+  font-size: 0.78rem;
+}
+
+.card-comment .card-action {
+  padding: 0.42rem 0.7rem;
+  font-size: 0.75rem;
+}
+
 /* Deep links from the cards land below the sticky header. */
 #comment,
 #contact,
